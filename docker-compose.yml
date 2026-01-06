@@ -1,17 +1,16 @@
-version: '3.8'
 
 services:
-  api-gateway:
-    build: ./api-gateway
+  api-gatway:
+    build: ./api-gatway
     ports:
-      - "3000:3000"
+      - "3001:3000"
     env_file:
-      - ./api-gateway/.env
+      - ./api-gatway/.env
     depends_on:
-      - reddis
+      - redis
       - rabbitmq
     environment:
-      - REDIS_URL=redis://reddis:6379
+      - REDIS_URL=redis://redis:6379
       - RABBITMQ_URL=amqp://rabbitmq:5672
 
   user-service:
@@ -19,7 +18,7 @@ services:
     env_file:
       - ./user-service/.env
     depends_on:
-      - reddis
+      - redis
       - rabbitmq
     environment:
       - REDIS_URL=redis://redis:6379
@@ -30,7 +29,7 @@ services:
     env_file:
       - ./post-service/.env
     depends_on:
-      - reddis
+      - redis
       - rabbitmq
     environment:
       - REDIS_URL=redis://redis:6379
@@ -41,7 +40,7 @@ services:
     env_file:
       - ./media-service/.env
     depends_on:
-      - reddis
+      - redis
       - rabbitmq
     environment:
       - REDIS_URL=redis://redis:6379
@@ -52,7 +51,7 @@ services:
     env_file:
       - ./search-service/.env
     depends_on:
-      - reddis
+      - redis
       - rabbitmq
     environment:
       - REDIS_URL=redis://redis:6379
